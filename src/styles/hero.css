@@ -1,0 +1,221 @@
+/* ===== FUZZY TEXT TITLE ===== */
+.fuzzy-text-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#fuzzyTitle {
+  max-width: 100%;
+}
+
+/* ===== HERO (Início) ===== */
+.hero {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(155deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  background-size: 22px 22px, 100% 100%;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 40px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  bottom: -50%;
+  left: -10%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.hero--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero--center .eyebrow,
+.hero--center .fuzzy-text-container,
+.hero--center .hero-tagline,
+.hero--center .lead {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tagline {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 4px 0 14px;
+}
+
+.hero--center .lead {
+  margin: 0 auto 4px;
+}
+
+/* ===== PASSOS (como usar) ===== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.step-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 20px 20px;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.step-card p .inline-link {
+  font-weight: 600;
+}
+
+/* ===== RESOURCE BANNER ===== */
+.resource-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-card) 70%);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+}
+
+.resource-banner__text .eyebrow {
+  margin-bottom: 8px;
+}
+
+.resource-banner__text h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resource-banner__text p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+.resource-banner .btn {
+  flex-shrink: 0;
+}
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  text-align: center;
+  margin: 48px 0 8px;
+}
+
+.section-header .eyebrow {
+  margin-bottom: 10px;
+}
+
+.section-header h2 {
+  margin: 0 0 8px;
+}
+
+.section-header .lead {
+  margin: 0 auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .hero {
+    padding: 28px 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+
+  .hero-tagline {
+    font-size: 0.95rem;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .step-card {
+    padding: 16px;
+  }
+
+  .resource-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 18px;
+  }
+
+  .resource-banner__text p {
+    max-width: none;
+  }
+
+  .resource-banner .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-header {
+    margin: 32px 0 4px;
+  }
+
+  .section-header h2 {
+    font-size: 1.35rem;
+  }
+}

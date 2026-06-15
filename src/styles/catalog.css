@@ -1,0 +1,279 @@
+/* ===== CATÁLOGO (Folder + GlassIcons, adaptados) ===== */
+
+.catalog-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 56px;
+  padding: 24px 16px 32px;
+}
+
+.catalog-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+.catalog-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* ===== FOLDER ===== */
+.folder-wrap {
+  transform: scale(1.35);
+  height: 90px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.folder {
+  position: relative;
+  transition: all 0.2s ease-in;
+}
+
+.catalog-item:hover .folder {
+  transform: translateY(-8px);
+}
+
+.folder__back {
+  position: relative;
+  width: 100px;
+  height: 80px;
+  background: var(--folder-back-color);
+  border-radius: 0 10px 10px 10px;
+}
+
+.folder__back::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 98%;
+  left: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  background: var(--folder-back-color);
+  border-radius: 5px 5px 0 0;
+}
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%, 10%);
+  width: 70%;
+  height: 80%;
+  background: var(--paper-1);
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+}
+
+.paper-2 {
+  background: var(--paper-2);
+  width: 80%;
+  height: 70%;
+}
+
+.paper-3 {
+  background: var(--paper-3);
+  width: 90%;
+  height: 60%;
+}
+
+.catalog-item:hover .paper {
+  transform: translate(calc(-50% + var(--magnet-x, 0px)), calc(0% + var(--magnet-y, 0px)));
+}
+
+.catalog-item:hover .paper-1 {
+  transform: translate(calc(-120% + var(--magnet-x, 0px)), calc(-70% + var(--magnet-y, 0px))) rotateZ(-15deg);
+}
+
+.catalog-item:hover .paper-2 {
+  transform: translate(calc(10% + var(--magnet-x, 0px)), calc(-70% + var(--magnet-y, 0px))) rotateZ(15deg);
+  height: 80%;
+}
+
+.catalog-item:hover .paper-3 {
+  transform: translate(calc(-50% + var(--magnet-x, 0px)), calc(-100% + var(--magnet-y, 0px))) rotateZ(5deg);
+  height: 80%;
+}
+
+.folder__front {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: var(--folder-color);
+  border-radius: 5px 10px 10px 10px;
+  transform-origin: bottom;
+  transition: all 0.3s ease-in-out;
+}
+
+.catalog-item:hover .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.catalog-item:hover .folder__front.right {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+/* ===== GLASS ICONS (popup) ===== */
+.glass-popup {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: 50%;
+  transform: translate(-50%, 12px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 40;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  width: max-content;
+}
+
+.catalog-item:hover .glass-popup,
+.catalog-item:focus-within .glass-popup {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.glass-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-left: none;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  border-radius: 0 0 0 4px;
+}
+
+.icon-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  font-size: 13px;
+  margin: 0;
+  padding: 0.2em;
+}
+
+.icon-btn {
+  background-color: transparent;
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: 100%;
+  padding: 0.4em 0.6em;
+  border-radius: 0.8em;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease;
+  font-family: inherit;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.icon-btn__front {
+  border-radius: 0.85em;
+  width: 2.6em;
+  height: 2.6em;
+  flex-shrink: 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 0 0.1em transparent inset;
+  backdrop-filter: blur(0.75em);
+  -webkit-backdrop-filter: blur(0.75em);
+  display: flex;
+  transition: transform 0.25s cubic-bezier(0.83, 0, 0.17, 1), background 0.2s ease;
+}
+
+.icon-btn__icon {
+  margin: auto;
+  width: 1.3em;
+  height: 1.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.icon-btn__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-btn__label {
+  font-size: 1em;
+  white-space: nowrap;
+  text-align: left;
+  line-height: 1.3;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.icon-btn:hover .icon-btn__front {
+  transform: scale(1.08);
+  background: var(--accent);
+}
+
+.icon-btn:hover .icon-btn__icon {
+  color: #04130c;
+}
+
+.icon-btn:hover .icon-btn__label {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .catalog-grid {
+    gap: 28px 20px;
+    padding: 16px 12px 24px;
+  }
+
+  .catalog-item {
+    gap: 14px;
+    flex: 0 1 calc(50% - 20px);
+  }
+
+  .folder-wrap {
+    transform: scale(1.05);
+    height: 70px;
+  }
+
+  .catalog-label {
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  /* Sem :hover em telas de toque — o pop-up fica oculto e o toque
+     navega direto pra seção (que já lista todos os tópicos). */
+  .glass-popup {
+    display: none;
+  }
+}

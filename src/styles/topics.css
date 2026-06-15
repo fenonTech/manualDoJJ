@@ -1,0 +1,378 @@
+/* ===== LISTA DE TÓPICOS ===== */
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+}
+
+.topic-row:hover,
+.topic-row:focus-visible {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  transform: translateX(2px);
+}
+
+.topic-row__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-row__title code {
+  font-weight: 500;
+}
+
+.topic-row__section {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  padding: 4px 9px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+.topic-row__chevron {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.topic-row__chevron svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== MODAL (pop-up de tópico) ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 10, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.modal-close:hover {
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+.modal-body .card {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.modal-body .card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.modal-body .card h3 {
+  font-size: 1.15rem;
+  padding-right: 30px;
+}
+
+/* ===== CARDS ===== */
+.card-grid {
+  display: none;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  border-color: #2f3850;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card.highlight {
+  border-color: var(--accent-border);
+  background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-card) 60%);
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 6px 0;
+}
+
+.card p strong {
+  color: var(--text);
+}
+
+.card ul,
+.card ol {
+  font-size: 0.89rem;
+  line-height: 1.65;
+  margin: 6px 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+.card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.card ul li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 8px;
+}
+
+.card ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.card ol li {
+  margin-bottom: 6px;
+}
+
+.card li strong {
+  color: var(--text);
+}
+
+.card code {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.82em;
+  color: var(--accent);
+}
+
+/* ===== TABLE ===== */
+.table {
+  width: 100%;
+  font-size: 0.84rem;
+  border-collapse: collapse;
+}
+
+.table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.table td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--accent);
+  width: 1%;
+  padding-right: 16px;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== CREDENCIAIS ===== */
+.creds-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.save-status {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.card label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.card label:last-child {
+  margin-bottom: 0;
+}
+
+.card label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card label input:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .topic-row {
+    padding: 14px 16px;
+    font-size: 0.88rem;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    padding: 20px;
+    max-height: 88vh;
+    border-radius: 14px;
+  }
+
+  .modal-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .modal-body .card h3 {
+    font-size: 1.05rem;
+    padding-right: 26px;
+  }
+
+  /* Tabelas dentro do modal: evita que a 1ª coluna force scroll horizontal */
+  .table td:first-child {
+    white-space: normal;
+    width: auto;
+    padding-right: 0;
+  }
+
+  .table td {
+    display: block;
+    padding: 2px 0;
+    border-bottom: none;
+  }
+
+  .table tr {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .table tr:last-child {
+    border-bottom: none;
+  }
+
+  .creds-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .creds-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Evita o zoom automático do iOS ao focar campos de credenciais */
+  .card label input {
+    font-size: 16px;
+  }
+}
